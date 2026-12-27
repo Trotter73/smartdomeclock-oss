@@ -353,7 +353,7 @@ a{color:var(--accent)}
     <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6a7 7 0 0 0 0 2.4l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></svg>System</h2>
     <dl>
       <dt>Firmware</dt><dd id="sVer">—</dd>
-      <dt>Project</dt><dd><a href="https://github.com/michaeldale/smartclock-oss" target="_blank" rel="noopener">github.com/michaeldale/smartclock-oss</a></dd>
+      <dt>Project</dt><dd><a href="https://github.com/Trotter73/smartdomeclock-oss" target="_blank" rel="noopener">github.com/Trotter73/smartdomeclock-oss</a></dd>
       <dt>LAN address</dt><dd id="sIp">—</dd>
       <dt>Hostname</dt><dd id="sHost">—</dd>
       <dt>Setup network</dt><dd id="sAp">Smart Weather Clock</dd>
@@ -448,17 +448,17 @@ async function forgetWifi(){if(!confirm('Forget the saved WiFi network? The cloc
 async function resetSettings(){if(!confirm('Reset all settings, including WiFi? Photos and the password are kept.'))return;
   try{await req('/api/settings/reset',form({confirm:'reset'}));waitForReboot('Resetting','Join the Smart Weather Clock network to set up the clock again.')}catch(e){toast(e.message,1)}}
 // ---- Update check: the browser asks GitHub; the clock itself needs no internet access for this.
-const REPO='michaeldale/smartclock-oss';
-const vnum=v=>(v||'').replace(/^v/,'').split('-')[0].split('.').map(n=>+n||0);
-const newer=(a,b)=>{const x=vnum(a),y=vnum(b);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0)}return false};
+const REPO='Trotter73/smartdomeclock-oss';
+const vnum=v=>((v||'').match(/\d+/g)||[]).map(Number);   // v1.3.4-dome2 -> 1,3,4,2
+const newer=(a,b)=>{const x=vnum(a),y=vnum(b);for(let i=0;i<4;i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0)}return false};
 async function checkUpdate(current){
   let rel=null;
-  try{const c=JSON.parse(localStorage.getItem('scRel')||'null');if(c&&Date.now()-c.at<6*3600e3)rel=c.rel}catch(e){}
+  try{const c=JSON.parse(localStorage.getItem('domeRel')||'null');if(c&&Date.now()-c.at<6*3600e3)rel=c.rel}catch(e){}
   if(!rel){try{const r=await fetch('https://api.github.com/repos/'+REPO+'/releases/latest');if(!r.ok)return;
-    const j=await r.json();rel={tag:j.tag_name,url:j.html_url};try{localStorage.setItem('scRel',JSON.stringify({at:Date.now(),rel}))}catch(e){}}catch(e){return}}
+    const j=await r.json();rel={tag:j.tag_name,url:j.html_url};try{localStorage.setItem('domeRel',JSON.stringify({at:Date.now(),rel}))}catch(e){}}catch(e){return}}
   const b=$('updBanner');
-  if(rel&&newer(rel.tag,current)){b.hidden=false;b.innerHTML='<strong>SmartClock-OSS '+rel.tag.replace(/</g,'')+
-    ' is out</strong> (this is '+current+'). <a href="'+encodeURI(rel.url)+'" target="_blank" rel="noopener">See what is new</a>, but do not install it here: it is for the SD Pro and drives the buzzer pin as a button.'}
+  if(rel&&newer(rel.tag,current)){b.hidden=false;b.innerHTML='<strong>Update available:</strong> '+rel.tag.replace(/</g,'')+
+    ' (you have '+current+'). <a href="'+encodeURI(rel.url)+'" target="_blank" rel="noopener">Download it</a>, then install it from the Firmware update card.'}
   else b.hidden=true}
 const form=o=>({method:'POST',body:new URLSearchParams(o)});
 async function set(key,value){

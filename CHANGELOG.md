@@ -4,6 +4,13 @@ All notable SmartClock-OSS changes are recorded here. Versions follow semantic
 versioning. `/version` on the device reports the version it was built as; a
 `-dev` suffix marks a build from an unreleased checkout.
 
+## 1.3.4-dome3 - 2026-12-27
+
+### Changed
+
+- The update notice and project link now point to Trotter73/smartdomeclock-oss
+  instead of the SD Pro project, and the notice compares the dome number too.
+
 ## 1.3.4-dome2 - 2026-12-27
 
 ### Added
