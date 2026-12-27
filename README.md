@@ -1,11 +1,16 @@
 # SmartClock-OSS for the glass dome clock
 
+<img src="docs/images/dome-clock.jpg" width="320" alt="Desk clock with a small square screen under a glass dome, on a round clear acrylic base with a touch symbol and a turquoise glow">
+
+*The clock this is for, shown running its original firmware.*
+
 This is a modified SmartClock-OSS for the AliExpress glass dome clock (ESP8266EX, stock
 firmware "HG V3.1.8"). **It is not for the SD Pro**, and SD Pro images are not for this
 clock: GPIO4 is a buzzer here and a button input there.
 
 - `src/dome.cpp`: touch (GPIO16), WS2812 LEDs (GPIO12, three in parallel), buzzer (GPIO4)
 - Tap: next face. Hold: LEDs on or off. LED settings are on the settings page.
+- Photos: choose the crop in the browser before uploading (drag, zoom, rotate or fit)
 - UK defaults: GMT/BST, 24-hour clock, mph
 - Home face timer from NicoleXeon/smartclock-oss 1.3.4
 - Calendar face and `{ip}` placeholder from Ruslan Brest (rb2), pull requests 6 and 7
